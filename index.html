@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HalfAdderLab – Interactive Half Adder Simulator</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Inter:wght@400;600;700;800&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+
+  <!-- =========================================================
+       HEADER
+       ========================================================= -->
+  <header class="site-header">
+    <!-- Inline SVG: logic gate / chip icon -->
+    <div class="header-icon">
+      <svg width="34" height="34" viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round">
+        <!-- XOR-ish gate outline -->
+        <path d="M4 8 Q17 8 28 17 Q17 26 4 26 Q9 21.5 9 17 Q9 12.5 4 8Z" />
+        <path d="M2 10 Q7 17 2 24" fill="none" />
+        <line x1="1" y1="12" x2="9" y2="12" />
+        <line x1="1" y1="22" x2="9" y2="22" />
+        <line x1="28" y1="17" x2="33" y2="17" />
+      </svg>
+    </div>
+    <div>
+      <h1>HalfAdderLab</h1>
+      <p class="header-sub">Interactive Half Adder Simulator</p>
+    </div>
+  </header>
+
+  <p class="page-desc">
+    Explore how a Half Adder adds two binary inputs and produces
+    <strong>Sum</strong> and <strong>Carry</strong> outputs.
+  </p>
+
+  <!-- =========================================================
+       MAIN SIMULATOR GRID
+       ========================================================= -->
+  <main class="sim-grid">
+
+    <!-- ---- LEFT: INPUTS + RESET ---- -->
+    <div class="left-col">
+
+      <!-- INPUT SIGNALS -->
+      <div class="card">
+        <div class="card-title">
+          <span class="dot cyan"></span>
+          Input Signals
+        </div>
+        <p class="card-hint">
+          Click A or B to toggle between logic 0 and logic 1.
+        </p>
+
+        <div class="input-btn-row">
+          <!-- Input A -->
+          <button class="input-btn" id="btn-A" onclick="toggleInput(0)">
+            <span class="btn-label">A</span>
+            <span class="btn-val" id="val-A">0</span>
+          </button>
+          <!-- Input B -->
+          <button class="input-btn" id="btn-B" onclick="toggleInput(1)">
+            <span class="btn-label">B</span>
+            <span class="btn-val" id="val-B">0</span>
+          </button>
+        </div>
+
+        <!-- Live binary input display -->
+        <div class="input-binary-row">
+          <span class="bin-label">Input State:</span>
+          <span class="bin-val mono" id="inputBinDisplay">A=0, B=0</span>
+        </div>
+      </div>
+
+      <!-- RESET -->
+      <button class="btn-reset" onclick="resetAll()">↺ Reset</button>
+
+    </div><!-- end left-col -->
+
+    <!-- ---- RIGHT: OUTPUTS + TRUTH TABLE ---- -->
+    <div class="right-col">
+
+      <!-- OUTPUT DISPLAY -->
+      <div class="card output-card">
+        <div class="card-title">
+          <span class="dot green"></span>
+          Output Results
+        </div>
+
+        <!-- Two LED indicators side by side -->
+        <div class="leds-row">
+
+          <!-- SUM LED -->
+          <div class="led-panel">
+            <div class="led-bulb" id="ledSumBulb">
+              <div class="led-shine"></div>
+              <span class="led-digit" id="ledSumDigit">0</span>
+            </div>
+            <div class="led-name">SUM</div>
+            <div class="led-status" id="ledSumStatus">LOW</div>
+            <div class="led-formula mono">A ⊕ B</div>
+          </div>
+
+          <!-- CARRY LED -->
+          <div class="led-panel">
+            <div class="led-bulb carry" id="ledCarryBulb">
+              <div class="led-shine"></div>
+              <span class="led-digit" id="ledCarryDigit">0</span>
+            </div>
+            <div class="led-name">CARRY</div>
+            <div class="led-status" id="ledCarryStatus">LOW</div>
+            <div class="led-formula mono">A · B</div>
+          </div>
+
+        </div><!-- leds-row -->
+
+        <!-- Explanation sentence -->
+        <div class="output-explain" id="outputExplain">
+          A = 0, B = 0 &rarr; Sum = 0 ⊕ 0 = <strong>0</strong>, Carry = 0 · 0 = <strong>0</strong>
+        </div>
+      </div>
+
+      <!-- TRUTH TABLE -->
+      <div class="card table-card">
+        <div class="card-title">
+          <span class="dot purple"></span>
+          Truth Table
+        </div>
+
+        <table class="truth-table" id="truthTable">
+          <thead>
+            <tr>
+              <th>A</th>
+              <th>B</th>
+              <th>Sum</th>
+              <th>Carry</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Row IDs encode A and B values: tr-00, tr-01, tr-10, tr-11 -->
+            <tr id="tr-00">
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+              <td>0</td>
+            </tr>
+            <tr id="tr-01">
+              <td>0</td>
+              <td>1</td>
+              <td>1</td>
+              <td>0</td>
+            </tr>
+            <tr id="tr-10">
+              <td>1</td>
+              <td>0</td>
+              <td>1</td>
+              <td>0</td>
+            </tr>
+            <tr id="tr-11">
+              <td>1</td>
+              <td>1</td>
+              <td>0</td>
+              <td>1</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div><!-- right-col -->
+
+  </main><!-- sim-grid -->
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    HalfAdderLab &bull; Half Adder Simulator &bull; Digital Electronics Assignment
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
